@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Fields Lab — Grade 6</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--red:#dc4545;--gold:#f3b61f;--ink:#182235;--muted:#5b6474;--paper:#f4f7fb;--card:#fff;--line:#dce3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:26px max(20px,calc((100% - 1120px)/2))}
+header h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:7px 0 0;color:#d6e0f2}
+main{max-width:1120px;margin:22px auto;padding:0 16px 40px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button,.btn{border:0;border-radius:10px;padding:10px 15px;background:#e3eaf5;color:var(--navy);font-weight:700;cursor:pointer}
+nav button.active,.btn.primary{background:var(--blue);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #1b31500b}
+h2{margin:0 0 12px;color:var(--navy)}h3{margin:14px 0 6px;color:var(--navy)}
+.small{color:var(--muted);font-size:.92rem}.tag{display:inline-block;background:#eaf1ff;color:#214c9a;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;display:block;background:#fbfcff;border:1px solid var(--line);border-radius:12px;touch-action:manipulation}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+select,input[type=range]{accent-color:var(--blue)}select{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+label{font-weight:650} .readout{background:#f0f5ff;border-left:4px solid var(--blue);padding:12px;border-radius:8px}
+.question{padding:12px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+textarea{min-height:70px;resize:vertical}.answer{margin-top:7px}
+.feedback{font-weight:700;margin-top:8px}.good{color:#167447}.bad{color:#a43a31}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px}
+@media print{header,nav,.controls button,.no-print{display:none!important}body{background:#fff}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}main{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">GRADE 6 • PHYSICAL SCIENCE</span>
+  <h1>Visualizing Magnetic Fields</h1>
+  <p>Explore how iron filings reveal the invisible fields around magnets and current-carrying coils.</p>
+</header>
+<main>
+<nav aria-label="Lesson sections">
+ <button class="active" data-tab="do-now">Do Now</button>
+ <button data-tab="lesson">Main Lesson & Simulation</button>
+ <button data-tab="worksheet">Magnetic Fields Worksheet</button>
+ <button data-tab="exit">Exit Ticket</button>
+</nav>
+
+<section id="do-now" class="panel active">
+ <div class="card">
+  <span class="tag">5–7 MINUTES</span>
+  <h2>Do Now: What can you see?</h2>
+  <p>Look at the magnet picture. Magnetic fields cannot usually be seen directly. Scientists use iron filings to make a pattern that shows the field's shape.</p>
+  <div class="grid">
+   <div><canvas id="warmup" width="560" height="260" aria-label="Bar magnet and example magnetic field pattern"></canvas>
+   <p class="small">Red = north pole (N); blue = south pole (S). The curved lines represent a model of the magnetic field.</p></div>
+   <div>
+    <div class="question"><b>1. What do you predict iron filings will do when sprinkled near a magnet?</b><textarea id="dn1" placeholder="I predict..."></textarea></div>
+    <div class="question"><b>2. Where do you think the pattern will be most crowded?</b><textarea id="dn2" placeholder="I think..."></textarea></div>
+    <button class="btn primary" onclick="saveReflection('do-now')">Save my thinking</button><span id="dn-feedback" class="small"></span>
+   </div>
+  </div>
+ </div>
+ <div class="card"><h3>Learning target</h3><p>I can use a model to describe the shape of magnetic fields around a bar magnet and a solenoid, and explain how the pattern changes when the poles or current direction change.</p></div>
+</section>
+
+<section id="lesson" class="panel">
+ <div class="card">
+  <span class="tag">25–30 MINUTES</span><h2>Main Lesson: Explore the magnetic field</h2>
+  <p><b>Key idea:</b> Iron filings become temporarily magnetized and line up with the magnetic field. The pattern helps us infer the field's direction and shape. Filings are usually most crowded near the poles, where the field is strongest.</p>
+  <div class="grid">
+   <div>
+    <canvas id="lab" width="760" height="440" aria-label="Interactive magnetic field simulation"></canvas>
+    <div class="controls">
+     <label for="object">Field source</label>
+     <select id="object"><option value="bar">Bar magnet</option><option value="solenoid">Solenoid (coil)</option></select>
+     <label for="strength">Strength</label><input id="strength" type="range" min="1" max="5" value="3">
+     <span id="strength-value">3</span>
+    </div>
+    <div class="controls">
+     <button class="btn primary" id="sprinkle">＋ Sprinkle iron filings</button>
+     <button class="btn" id="clear">Clear filings</button>
+     <button class="btn" id="flip">Reverse current / flip poles</button>
+     <button class="btn" onclick="window.print()">Print lesson / worksheet</button>
+    </div>
+    <p class="small">Try both sources. Add filings, change strength, then reverse the current/poles. The simulation is a simplified model, not a measurement.</p>
+   </div>
+   <div>
+    <div class="readout" id="explain"><b>Observe:</b> A bar magnet has a north and south pole. Outside the magnet, the field is modeled as going from north toward south.</div>
+    <h3>Explore like a scientist</h3>
+    <ol>
+     <li>Choose a bar magnet and sprinkle filings.</li>
+     <li>Notice the curved pattern and where filings cluster.</li>
+     <li>Choose a solenoid. Compare its field with the bar magnet.</li>
+     <li>Reverse current / flip poles. What changed? What stayed similar?</li>
+    </ol>
+    <h3>Vocabulary</h3>
+    <p><b>Magnetic field:</b> the region around a magnet or current-carrying wire where magnetic forces can act.</p>
+    <p><b>Solenoid:</b> a coil of wire. When electric current flows through it, it produces a magnetic field.</p>
+    <p><b>Electromagnet:</b> a magnet made using electric current, often with a coil of wire.</p>
+   </div>
+  </div>
+ </div>
+ <div class="card"><h3>Teacher-led discussion</h3>
+  <ul><li>Why do the filings form a pattern instead of staying randomly scattered?</li><li>How is the field around a solenoid similar to the field around a bar magnet?</li><li>What might happen to the magnetic field if the current direction is reversed?</li></ul>
+  <p class="small"><b>Teacher note:</b> The PDF source describes a single bar magnet, like-pole repulsion, opposite-pole attraction, and circular fields around a current-carrying wire (pages 2–12). This lesson uses those observations and extends the wire idea to a coil/solenoid.</p>
+ </div>
+</section>
+
+<section id="worksheet" class="panel">
+ <div class="card">
+  <span class="tag">MAIN LESSON • STUDENT WORKSHEET</span><h2>Magnetic Fields Investigation</h2>
+  <p><b>Name:</b> <input type="text" id="student-name" placeholder="Your name"></p>
+  <p><b>Directions:</b> Use the simulation and class demonstration to answer. Drawings may be made on paper and attached.</p>
+  <div class="question"><b>1. What do iron filings help us see?</b><textarea id="w1"></textarea></div>
+  <div class="question"><b>2. Describe the pattern around a single bar magnet. Where are the filings most crowded?</b><textarea id="w2"></textarea></div>
+  <div class="question"><b>3. The north pole of one magnet faces the north pole of another. Predict what happens and explain.</b><textarea id="w3"></textarea></div>
+  <div class="question"><b>4. What happens when a north pole faces a south pole?</b><textarea id="w4"></textarea></div>
+  <div class="question"><b>5. Describe the magnetic field pattern around a solenoid. How is it similar to the bar magnet pattern?</b><textarea id="w5"></textarea></div>
+  <div class="question"><b>6. What happens to the solenoid's north and south poles when the current direction is reversed?</b><textarea id="w6"></textarea></div>
+  <div class="question"><b>7. Evidence and reasoning: Use one observation from the simulation to support the idea that a current-carrying coil creates a magnetic field.</b><textarea id="w7"></textarea></div>
+  <div class="question"><b>8. Draw and label a bar magnet's field pattern or a solenoid's field pattern. Include N, S, and arrows showing the field direction outside the magnet.</b><p class="small">Draw on a separate sheet and attach it, or use the space below to describe your drawing.</p><textarea id="w8" placeholder="My drawing shows..."></textarea></div>
+  <div class="controls no-print"><button class="btn primary" onclick="saveReflection('worksheet')">Save worksheet answers</button><button class="btn" onclick="window.print()">Print worksheet</button><span id="ws-feedback" class="small"></span></div>
+ </div>
+</section>
+
+<section id="exit" class="panel">
+ <div class="card"><span class="tag">5 MINUTES</span><h2>Exit Ticket</h2>
+  <p>Answer independently to show what you learned.</p>
+  <div class="question"><b>1. Which statement best describes iron filings near a magnet?</b>
+   <label class="answer"><input type="radio" name="e1" value="a"> They create the magnetic field.</label><br>
+   <label class="answer"><input type="radio" name="e1" value="b"> They line up to show the shape of the magnetic field.</label><br>
+   <label class="answer"><input type="radio" name="e1" value="c"> They turn the magnet off.</label></div>
+  <div class="question"><b>2. What happens when like magnetic poles face each other?</b>
+   <label class="answer"><input type="radio" name="e2" value="a"> They repel.</label><br>
+   <label class="answer"><input type="radio" name="e2" value="b"> They attract.</label><br>
+   <label class="answer"><input type="radio" name="e2" value="c"> Nothing can happen.</label></div>
+  <div class="question"><b>3. What produces a magnetic field in a solenoid?</b>
+   <label class="answer"><input type="radio" name="e3" value="a"> A current flowing through its coil of wire.</label><br>
+   <label class="answer"><input type="radio" name="e3" value="b"> The color of the wire.</label><br>
+   <label class="answer"><input type="radio" name="e3" value="c"> Paper placed around the coil.</label></div>
+  <div class="question"><b>4. In one or two sentences, explain one similarity between a bar magnet and a solenoid.</b><textarea id="e4"></textarea></div>
+  <button class="btn primary" onclick="gradeExit()">Check my exit ticket</button>
+  <p id="exit-result" class="feedback" aria-live="polite"></p>
+ </div>
+ <div class="card"><h3>Teacher answer guide</h3><p>1: B. 2: A. 3: A. 4: Both have north and south poles and similar field patterns; a solenoid's poles depend on current direction.</p></div>
+</section>
+<footer>Magnetic Fields Lab • Grade 6 • Interactive classroom learning model</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+function saveReflection(which){const el=document.getElementById(which==='do-now'?'dn-feedback':'ws-feedback');el.textContent=' Your responses are on this page. Use Print to keep a paper copy.';}
+const warm=document.getElementById('warmup').getContext('2d');
+function drawWarm(){const c=warm.canvas,w=c.width,h=c.height;warm.clearRect(0,0,w,h);drawDipole(warm,w/2,h/2,180,75,1,1,true);}
+function drawDipole(ctx,cx,cy,half,scale,sign,filings,mini=false){
+ ctx.save();ctx.translate(cx,cy);
+ // field-line curves, stylized dipole loops
+ ctx.strokeStyle='#8aa0c3';ctx.lineWidth=1.7;
+ for(let k=0;k<7;k++){let y0=(k-3)*13;ctx.beginPath();ctx.moveTo(-half,y0);ctx.bezierCurveTo(-half-55,y0-85,-half+35,-125-k*4,0,-125-k*4);ctx.bezierCurveTo(half-35,-125-k*4,half+55,y0-85,half,y0);ctx.stroke();}
+ // magnet body
+ ctx.fillStyle=sign===1?'#dc4545':'#2563eb';ctx.fillRect(-half,-17,half,34);
+ ctx.fillStyle=sign===1?'#2563eb':'#dc4545';ctx.fillRect(0,-17,half,34);
+ ctx.fillStyle='white';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText(sign===1?'N':'S',-half/2,6);ctx.fillText(sign===1?'S':'N',half/2,6);
+ ctx.restore();
+}
+drawWarm();
+const canvas=document.getElementById('lab'),ctx=canvas.getContext('2d');
+let filings=[],strength=3,source='bar',polarity=1;
+function field(x,y){
+ // Dipole-like field: a useful classroom approximation for both a bar magnet and a solenoid.
+ let cx=canvas.width/2,cy=canvas.height/2,dx=(x-cx)/105,dy=(y-cy)/105;
+ let r2=dx*dx+dy*dy+0.22, r=Math.sqrt(r2);
+ let bx=3*dx*dy/Math.pow(r,5), by=(3*dy*dy-r2)/Math.pow(r,5);
+ // Inside the solenoid, show a strong, mostly uniform axial field.
+ if(source==='solenoid' && Math.abs(x-cx)<145 && Math.abs(y-cy)<37){bx=0;by=-0.9;}
+ return {x:bx*polarity,y:by*polarity};
+}
+function render(){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ // faint guide grid
+ ctx.strokeStyle='#edf1f7';ctx.lineWidth=1;for(let x=30;x<w;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=30;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ // field lines as a conceptual overlay
+ ctx.strokeStyle='#c3d0e2';ctx.lineWidth=1.5;
+ for(let i=-5;i<=5;i++){ctx.beginPath();ctx.ellipse(w/2,h/2,190,75+i*4,0,0,Math.PI*2);ctx.stroke();}
+ if(source==='bar'){
+  ctx.fillStyle=polarity===1?'#dc4545':'#2563eb';ctx.fillRect(w/2-125,h/2-25,125,50);
+  ctx.fillStyle=polarity===1?'#2563eb':'#dc4545';ctx.fillRect(w/2,h/2-25,125,50);
+  ctx.fillStyle='#fff';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText(polarity===1?'N':'S',w/2-62,h/2+8);ctx.fillText(polarity===1?'S':'N',w/2+62,h/2+8);
+ }else{
+  // solenoid: coil loops and core
+  ctx.fillStyle='#d7e0ec';ctx.fillRect(w/2-145,h/2-15,290,30);
+  ctx.strokeStyle='#b36a2e';ctx.lineWidth=5;
+  for(let x=w/2-135;x<=w/2+135;x+=18){ctx.beginPath();ctx.ellipse(x,h/2,10,43,0,0,Math.PI*2);ctx.stroke();}
+  ctx.fillStyle='#fff';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText(polarity===1?'N':'S',w/2-165,h/2+7);ctx.fillText(polarity===1?'S':'N',w/2+165,h/2+7);
+  ctx.fillStyle='#263449';ctx.font='14px system-ui';ctx.fillText('CURRENT-CARRYING COIL',w/2,h/2+78);
+ }
+ // filings align with local field direction, with small variation
+ filings.forEach(p=>{let f=field(p.x,p.y),a=Math.atan2(f.y,f.x)+(p.jitter-.5)*.22,len=(2.5+strength*.9)*p.size;
+  ctx.strokeStyle='#525b68';ctx.lineWidth=1.35;ctx.beginPath();ctx.moveTo(p.x-Math.cos(a)*len,p.y-Math.sin(a)*len);ctx.lineTo(p.x+Math.cos(a)*len,p.y+Math.sin(a)*len);ctx.stroke();});
+}
+function sprinkle(n=550){for(let i=0;i<n;i++){filings.push({x:25+Math.random()*(canvas.width-50),y:25+Math.random()*(canvas.height-50),jitter:Math.random(),size:.65+Math.random()*.65});}render();}
+document.getElementById('sprinkle').onclick=()=>sprinkle(550);
+document.getElementById('clear').onclick=()=>{filings=[];render();};
+document.getElementById('flip').onclick=()=>{polarity*=-1;render();document.getElementById('explain').innerHTML='<b>Compare:</b> Reversing current reverses the solenoid poles. For the bar magnet control, this represents flipping the magnet orientation. The overall field shape remains similar, but the north and south ends switch.';};
+document.getElementById('object').onchange=e=>{source=e.target.value;filings=[];render();document.getElementById('explain').innerHTML=source==='bar'?'<b>Observe:</b> The bar magnet has two poles. Outside it, the model field points from north toward south.':'<b>Observe:</b> A current-carrying solenoid acts like a bar magnet, with a north end and a south end. Inside the coil, the field is shown as mostly straight and parallel.';};
+document.getElementById('strength').oninput=e=>{strength=+e.target.value;document.getElementById('strength-value').textContent=strength;render();};
+canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;for(let i=0;i<65;i++)filings.push({x:x+(Math.random()-.5)*55,y:y+(Math.random()-.5)*55,jitter:Math.random(),size:.7+Math.random()*.6});render();});
+function gradeExit(){let score=0;['b','a','a'].forEach((v,i)=>{if(document.querySelector('input[name="e'+(i+1)+'"]:checked')?.value===v)score++;});let msg=`You got ${score} out of 3 multiple-choice questions correct. `;msg+=document.getElementById('e4').value.trim()?'Your written explanation has been recorded on this page.':'Remember to complete question 4.';document.getElementById('exit-result').textContent=msg;}
+render();
+</script>
+</body>
+</html>

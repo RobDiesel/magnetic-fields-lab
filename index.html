@@ -1,211 +1,516 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Magnetic Fields Lab — Grade 6</title>
-<style>
-:root{--navy:#14213d;--blue:#2563eb;--red:#dc4545;--gold:#f3b61f;--ink:#182235;--muted:#5b6474;--paper:#f4f7fb;--card:#fff;--line:#dce3ee}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{background:var(--navy);color:#fff;padding:26px max(20px,calc((100% - 1120px)/2))}
-header h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:7px 0 0;color:#d6e0f2}
-main{max-width:1120px;margin:22px auto;padding:0 16px 40px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-nav button,.btn{border:0;border-radius:10px;padding:10px 15px;background:#e3eaf5;color:var(--navy);font-weight:700;cursor:pointer}
-nav button.active,.btn.primary{background:var(--blue);color:#fff}
-.panel{display:none}.panel.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #1b31500b}
-h2{margin:0 0 12px;color:var(--navy)}h3{margin:14px 0 6px;color:var(--navy)}
-.small{color:var(--muted);font-size:.92rem}.tag{display:inline-block;background:#eaf1ff;color:#214c9a;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-canvas{width:100%;height:auto;display:block;background:#fbfcff;border:1px solid var(--line);border-radius:12px;touch-action:manipulation}
-.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
-select,input[type=range]{accent-color:var(--blue)}select{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
-label{font-weight:650} .readout{background:#f0f5ff;border-left:4px solid var(--blue);padding:12px;border-radius:8px}
-.question{padding:12px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
-input[type=text],textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-textarea{min-height:70px;resize:vertical}.answer{margin-top:7px}
-.feedback{font-weight:700;margin-top:8px}.good{color:#167447}.bad{color:#a43a31}
-footer{color:var(--muted);font-size:.85rem;text-align:center;padding:10px}
-@media print{header,nav,.controls button,.no-print{display:none!important}body{background:#fff}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}main{max-width:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizing Magnetic Fields — Interactive Physics Lab</title>
+  <meta name="description" content="Interactive physics lab showing how iron filings surround a bar magnet, interacting poles, a current-carrying wire, and a solenoid — with Do Now, printable worksheet, and Exit Ticket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <span class="tag">GRADE 6 • PHYSICAL SCIENCE</span>
-  <h1>Visualizing Magnetic Fields</h1>
-  <p>Explore how iron filings reveal the invisible fields around magnets and current-carrying coils.</p>
-</header>
-<main>
-<nav aria-label="Lesson sections">
- <button class="active" data-tab="do-now">Do Now</button>
- <button data-tab="lesson">Main Lesson & Simulation</button>
- <button data-tab="worksheet">Magnetic Fields Worksheet</button>
- <button data-tab="exit">Exit Ticket</button>
-</nav>
 
-<section id="do-now" class="panel active">
- <div class="card">
-  <span class="tag">5–7 MINUTES</span>
-  <h2>Do Now: What can you see?</h2>
-  <p>Look at the magnet picture. Magnetic fields cannot usually be seen directly. Scientists use iron filings to make a pattern that shows the field's shape.</p>
-  <div class="grid">
-   <div><canvas id="warmup" width="560" height="260" aria-label="Bar magnet and example magnetic field pattern"></canvas>
-   <p class="small">Red = north pole (N); blue = south pole (S). The curved lines represent a model of the magnetic field.</p></div>
-   <div>
-    <div class="question"><b>1. What do you predict iron filings will do when sprinkled near a magnet?</b><textarea id="dn1" placeholder="I predict..."></textarea></div>
-    <div class="question"><b>2. Where do you think the pattern will be most crowded?</b><textarea id="dn2" placeholder="I think..."></textarea></div>
-    <button class="btn primary" onclick="saveReflection('do-now')">Save my thinking</button><span id="dn-feedback" class="small"></span>
-   </div>
-  </div>
- </div>
- <div class="card"><h3>Learning target</h3><p>I can use a model to describe the shape of magnetic fields around a bar magnet and a solenoid, and explain how the pattern changes when the poles or current direction change.</p></div>
-</section>
+  <!-- Top Header -->
+  <header class="app-header">
+    <a class="header-brand" href="#main-lesson" id="brandHomeLink">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M9 5v11a7 7 0 0 0 14 0V5" stroke="#cbd5e1" stroke-width="5" stroke-linecap="butt"/>
+          <rect x="6.5" y="4" width="5" height="8" rx="1" fill="#dc2626"/>
+          <rect x="20.5" y="4" width="5" height="8" rx="1" fill="#2563eb"/>
+          <path d="M13 6c1.5-2 4.5-2 6 0" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">MagneticField Lab</span>
+        <span class="brand-sub">Physics Lab Demonstration</span>
+      </div>
+    </a>
 
-<section id="lesson" class="panel">
- <div class="card">
-  <span class="tag">25–30 MINUTES</span><h2>Main Lesson: Explore the magnetic field</h2>
-  <p><b>Key idea:</b> Iron filings become temporarily magnetized and line up with the magnetic field. The pattern helps us infer the field's direction and shape. Filings are usually most crowded near the poles, where the field is strongest.</p>
-  <div class="grid">
-   <div>
-    <canvas id="lab" width="760" height="440" aria-label="Interactive magnetic field simulation"></canvas>
-    <div class="controls">
-     <label for="object">Field source</label>
-     <select id="object"><option value="bar">Bar magnet</option><option value="solenoid">Solenoid (coil)</option></select>
-     <label for="strength">Strength</label><input id="strength" type="range" min="1" max="5" value="3">
-     <span id="strength-value">3</span>
+    <div class="header-title-wrap">
+      <div class="header-eyebrow">Physics Lab Demonstration</div>
+      <h1 class="header-title">Visualizing Magnetic Fields</h1>
     </div>
-    <div class="controls">
-     <button class="btn primary" id="sprinkle">＋ Sprinkle iron filings</button>
-     <button class="btn" id="clear">Clear filings</button>
-     <button class="btn" id="flip">Reverse current / flip poles</button>
-     <button class="btn" onclick="window.print()">Print lesson / worksheet</button>
+
+    <div class="header-right">
+      <div class="header-pills">
+        <div class="hdr-pill hdr-pill-pts" id="ptsPill" title="Total Lab Points">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true">
+            <path d="M12 2.5l2.9 6.06 6.6.89-4.8 4.58 1.2 6.57L12 17.43 6.1 20.6l1.2-6.57-4.8-4.58 6.6-.89L12 2.5z"/>
+          </svg>
+          <span id="ptsValue">0 pts</span>
+        </div>
+        <button type="button" class="hdr-pill hdr-pill-print" id="openPrintablesBtn">Printables &amp; PDF</button>
+        <button type="button" class="hdr-pill" id="openHelpBtn">Help</button>
+      </div>
+      <div class="hdr-progress">
+        <span>Lesson Progress: <strong id="progressText">0%</strong></span>
+        <div class="hdr-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="hdr-progress-fill" id="progressFill"></div>
+        </div>
+      </div>
     </div>
-    <p class="small">Try both sources. Add filings, change strength, then reverse the current/poles. The simulation is a simplified model, not a measurement.</p>
-   </div>
-   <div>
-    <div class="readout" id="explain"><b>Observe:</b> A bar magnet has a north and south pole. Outside the magnet, the field is modeled as going from north toward south.</div>
-    <h3>Explore like a scientist</h3>
-    <ol>
-     <li>Choose a bar magnet and sprinkle filings.</li>
-     <li>Notice the curved pattern and where filings cluster.</li>
-     <li>Choose a solenoid. Compare its field with the bar magnet.</li>
-     <li>Reverse current / flip poles. What changed? What stayed similar?</li>
-    </ol>
-    <h3>Vocabulary</h3>
-    <p><b>Magnetic field:</b> the region around a magnet or current-carrying wire where magnetic forces can act.</p>
-    <p><b>Solenoid:</b> a coil of wire. When electric current flows through it, it produces a magnetic field.</p>
-    <p><b>Electromagnet:</b> a magnet made using electric current, often with a coil of wire.</p>
-   </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="lesson-sidebar" aria-label="Lesson Steps">
+      <button type="button" class="step-card" id="navDoNow" data-step="do-now">
+        <div class="step-card-top">
+          <span class="step-label">1. Do Now</span>
+          <span class="step-badge" id="badgeDoNow">Start</span>
+        </div>
+        <span class="step-desc">Predict Before You Sprinkle!</span>
+      </button>
+
+      <button type="button" class="step-card is-active" id="navMainLesson" data-step="main-lesson" aria-current="step">
+        <div class="step-card-top">
+          <span class="step-label">2. Main Lesson</span>
+          <span class="step-badge" id="badgeMainLesson">ACTIVE</span>
+        </div>
+        <span class="step-desc">Iron Filings Simulator, Bar Magnet &amp; Solenoid</span>
+      </button>
+
+      <button type="button" class="step-card" id="navExitTicket" data-step="exit-ticket">
+        <div class="step-card-top">
+          <span class="step-label">3. Exit Ticket</span>
+          <span class="step-badge" id="badgeExitTicket">Review</span>
+        </div>
+        <span class="step-desc">3-Question Mastery Check</span>
+      </button>
+
+      <div class="sidebar-box">
+        <div class="sidebar-box-title">Simulator Checklist</div>
+        <ul class="explore-list" id="exploreList">
+          <li class="explore-item is-done" data-mode="bar"><span class="explore-dot">✓</span><span>Single Bar Magnet</span></li>
+          <li class="explore-item" data-mode="repel"><span class="explore-dot"></span><span>Like Poles (N–N Repel)</span></li>
+          <li class="explore-item" data-mode="attract"><span class="explore-dot"></span><span>Opposite Poles (N–S)</span></li>
+          <li class="explore-item" data-mode="wire"><span class="explore-dot"></span><span>Current-Carrying Wire</span></li>
+          <li class="explore-item" data-mode="solenoid"><span class="explore-dot"></span><span>Solenoid (Coil)</span></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-box-title" style="margin-bottom:2px;padding-left:4px;">Printable Handouts</div>
+        <a class="sidebar-link" href="printables/do-now.html" target="_blank" rel="noopener"><span>Do Now Sheet</span><span>1 Page</span></a>
+        <a class="sidebar-link" href="printables/worksheet.html" target="_blank" rel="noopener"><span>Lab Worksheet</span><span>2 Pages</span></a>
+        <a class="sidebar-link" href="printables/exit-ticket.html" target="_blank" rel="noopener"><span>Exit Ticket</span><span>1 Page</span></a>
+        <a class="sidebar-link" href="exports/magnetic-fields-packet.pdf" target="_blank" rel="noopener"><span>Full Packet + Key</span><span>PDF</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="lesson-main">
+
+      <!-- ================================================================
+           STEP 1: DO NOW
+           ================================================================ -->
+      <section class="lesson-panel" id="panel-do-now" aria-labelledby="doNowHeading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="doNowHeading">Do Now: Predict Before You Sprinkle!</h2>
+            <p class="panel-subtitle">Think about invisible magnetic forces before exploring the iron filings simulator.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="printables/do-now.html" target="_blank" rel="noopener">Print Do Now</a>
+        </div>
+
+        <div class="q-grid">
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">1</span><span class="q-tag">Pole Identification</span></div>
+            <p class="q-prompt">In our lab setup, a bar magnet sits under white paper with its <strong>North pole painted red</strong> and its <strong>South pole painted blue</strong>. Where will sprinkled iron filings pile up most densely?</p>
+            <div class="opt-list">
+              <label class="opt-item"><input type="radio" name="dn1" value="a"><span>Only near the exact center seam between the red and blue halves</span></label>
+              <label class="opt-item"><input type="radio" name="dn1" value="b"><span>Clustered tightly around both poles, where the magnetic field is strongest</span></label>
+              <label class="opt-item"><input type="radio" name="dn1" value="c"><span>Evenly scattered in straight vertical stripes across the entire page</span></label>
+            </div>
+            <div class="q-fb" id="fb-dn1"></div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">2</span><span class="q-tag">Pole Interaction</span></div>
+            <p class="q-prompt">If you push two <strong>red North poles</strong> toward each other across a small gap, what happens?</p>
+            <div class="opt-list">
+              <label class="opt-item"><input type="radio" name="dn2" value="a"><span>They pull inward and snap together immediately</span></label>
+              <label class="opt-item"><input type="radio" name="dn2" value="b"><span>They push outward (repel), leaving a distinct empty zone in the center</span></label>
+              <label class="opt-item"><input type="radio" name="dn2" value="c"><span>They cancel out electricity and melt the iron filings</span></label>
+            </div>
+            <div class="q-fb" id="fb-dn2"></div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">3</span><span class="q-tag">Prediction</span></div>
+            <p class="q-prompt">A <strong>solenoid</strong> is a long coil of copper wire carrying electric current. What shape do you predict the iron filings will form <em>inside</em> and <em>outside</em> the coil?</p>
+            <textarea class="text-area" id="dnPrediction" placeholder="Write 1–2 sentences predicting what the iron filings will look like around the solenoid..."></textarea>
+            <div class="q-fb" id="fb-dn3"></div>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" class="btn btn-success" id="submitDoNowBtn">Check &amp; Complete Do Now (+40 pts)</button>
+          <button type="button" class="btn btn-primary" id="goToMainBtn">Open Iron Filings Lab →</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           STEP 2: MAIN LESSON (Simulator + PDF Walkthrough + Matching)
+           ================================================================ -->
+      <section class="lesson-panel is-visible" id="panel-main-lesson" aria-labelledby="mainHeading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="mainHeading">Main Lesson: Iron Filings Lab Simulator</h2>
+            <p class="panel-subtitle">Switch between a bar magnet, interacting poles, a straight copper wire, and a coiled <strong>solenoid</strong>. Drag the compass anywhere on the paper!</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="printables/worksheet.html" target="_blank" rel="noopener">Print Lab Worksheet</a>
+        </div>
+
+        <!-- Interactive Physics Iron Filings Simulator -->
+        <div class="card sim-card">
+          <div class="sim-tabs" role="tablist" aria-label="Magnetic field setups">
+            <button type="button" class="sim-tab is-active" data-mode="bar" role="tab" aria-selected="true">
+              <span class="tab-pip pip-dipole"></span>Single Bar Magnet
+            </button>
+            <button type="button" class="sim-tab" data-mode="repel" role="tab" aria-selected="false">
+              <span class="tab-pip pip-repel"></span>Like Poles (Repel)
+            </button>
+            <button type="button" class="sim-tab" data-mode="attract" role="tab" aria-selected="false">
+              <span class="tab-pip pip-attract"></span>Opposite Poles (Attract)
+            </button>
+            <button type="button" class="sim-tab" data-mode="wire" role="tab" aria-selected="false">
+              <span class="tab-pip pip-wire"></span>Straight Wire
+            </button>
+            <button type="button" class="sim-tab" data-mode="solenoid" role="tab" aria-selected="false">
+              <span class="tab-pip pip-solenoid"></span>Solenoid (Coil)
+            </button>
+          </div>
+
+          <div class="sim-stage-wrap">
+            <div class="sim-paper">
+              <canvas id="fieldCanvas" width="900" height="460" aria-label="Interactive iron filings magnetic field simulation"></canvas>
+              <div class="sim-hud-badge" id="simHudBadge">Experiment 01 · Dipole Setup</div>
+              <div class="sim-probe-readout" id="probeReadout">Compass |B|: 0.00 mT</div>
+            </div>
+          </div>
+
+          <div class="sim-caption-strip">
+            <span id="simCaption"><strong>Dipole Field Pattern:</strong> Dense filings at both poles show maximum strength; curved loops connect North (red) to South (blue).</span>
+            <div class="sim-legend">
+              <span class="legend-swatch"><i style="background:#dc2626"></i>North (N)</span>
+              <span class="legend-swatch"><i style="background:#2563eb"></i>South (S)</span>
+              <span class="legend-swatch"><i style="background:#d97706"></i>Copper / Current</span>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="sim-btn-row">
+              <div class="sim-btn-group">
+                <button type="button" class="btn btn-navy btn-sm" id="sprinkleBtn">Sprinkle Filings</button>
+                <button type="button" class="btn btn-copper btn-sm" id="tapBtn">Tap Paper</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="flipBtn">Flip Polarity / Current</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="clearBtn">Clear</button>
+              </div>
+              <div class="sim-btn-group">
+                <button type="button" class="toggle-pill" id="toggleLinesBtn">Field Lines</button>
+                <button type="button" class="toggle-pill is-on" id="toggleCompassBtn">Compass</button>
+                <button type="button" class="toggle-pill is-on" id="togglePeekBtn">See Magnet</button>
+              </div>
+            </div>
+
+            <div class="sim-sliders">
+              <div class="slider-box">
+                <div class="slider-label-row">
+                  <label for="densitySlider">Iron Filing Density</label>
+                  <span id="densityVal">1,350 filings</span>
+                </div>
+                <input type="range" id="densitySlider" min="350" max="2400" step="50" value="1350">
+              </div>
+
+              <div class="slider-box is-hidden" id="gapSliderBox">
+                <div class="slider-label-row">
+                  <label for="gapSlider">Gap Between Magnets</label>
+                  <span id="gapVal">86 px</span>
+                </div>
+                <input type="range" id="gapSlider" min="38" max="170" step="2" value="86">
+              </div>
+
+              <div class="slider-box is-hidden" id="currentSliderBox">
+                <div class="slider-label-row">
+                  <label for="currentSlider">Electric Current (I)</label>
+                  <span id="currentVal">100%</span>
+                </div>
+                <input type="range" id="currentSlider" min="0" max="100" step="5" value="100">
+              </div>
+
+              <div class="slider-box is-hidden" id="turnsSliderBox">
+                <div class="slider-label-row">
+                  <label for="turnsSlider">Solenoid Coil Turns (N)</label>
+                  <span id="turnsVal">8 turns</span>
+                </div>
+                <input type="range" id="turnsSlider" min="4" max="12" step="1" value="8">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PDF Demo Walkthrough Cards -->
+        <h3 class="section-title">Lab Demonstration Guide (Click a Card to Load It Above)</h3>
+        <div class="demo-grid">
+          <button type="button" class="demo-card" data-load-mode="bar">
+            <svg class="demo-mini-svg" viewBox="0 0 180 68">
+              <path d="M52 34C52 10 128 10 128 34M52 34C52 58 128 58 128 34" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <rect x="46" y="25" width="44" height="18" rx="3" fill="#2563eb"/>
+              <rect x="90" y="25" width="44" height="18" rx="3" fill="#dc2626"/>
+              <text x="68" y="37" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">S</text>
+              <text x="112" y="37" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">N</text>
+            </svg>
+            <span class="demo-step" style="color:#2563eb;">Exp 01 · PDF pp. 2–4</span>
+            <h4>Single Bar Magnet</h4>
+            <p>White paper covers the magnet; tiny particles become magnets and form closed loops from N to S.</p>
+          </button>
+
+          <button type="button" class="demo-card" data-load-mode="repel">
+            <svg class="demo-mini-svg" viewBox="0 0 180 68">
+              <path d="M82 34C76 18 68 12 52 10M82 34C76 50 68 56 52 58M98 34C104 18 112 12 128 10M98 34C104 50 112 56 128 58" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+              <rect x="20" y="26" width="30" height="16" fill="#2563eb"/>
+              <rect x="50" y="26" width="30" height="16" fill="#dc2626"/>
+              <rect x="100" y="26" width="30" height="16" fill="#dc2626"/>
+              <rect x="130" y="26" width="30" height="16" fill="#2563eb"/>
+              <line x1="90" y1="16" x2="90" y2="52" stroke="#94a3b8" stroke-dasharray="2 2"/>
+            </svg>
+            <span class="demo-step" style="color:#dc2626;">Exp 02 · PDF pp. 5–7</span>
+            <h4>Like-Pole Repulsion</h4>
+            <p>Two red North poles push outward; field lines bend away, leaving a clear empty zone in the center.</p>
+          </button>
+
+          <button type="button" class="demo-card" data-load-mode="attract">
+            <svg class="demo-mini-svg" viewBox="0 0 180 68">
+              <line x1="80" y1="29" x2="100" y2="29" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="80" y1="34" x2="100" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="80" y1="39" x2="100" y2="39" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="20" y="26" width="30" height="16" fill="#2563eb"/>
+              <rect x="50" y="26" width="30" height="16" fill="#dc2626"/>
+              <rect x="100" y="26" width="30" height="16" fill="#2563eb"/>
+              <rect x="130" y="26" width="30" height="16" fill="#dc2626"/>
+            </svg>
+            <span class="demo-step" style="color:#0f172a;">Exp 03 · PDF pp. 8–10</span>
+            <h4>Opposite-Pole Attraction</h4>
+            <p>North meets South across the gap; strong, dense filings form a straight bridge pulling inward.</p>
+          </button>
+
+          <button type="button" class="demo-card" data-load-mode="solenoid">
+            <svg class="demo-mini-svg" viewBox="0 0 180 68">
+              <line x1="42" y1="29" x2="138" y2="29" stroke="#2563eb" stroke-width="1.4"/>
+              <line x1="42" y1="34" x2="138" y2="34" stroke="#2563eb" stroke-width="1.4"/>
+              <line x1="42" y1="39" x2="138" y2="39" stroke="#2563eb" stroke-width="1.4"/>
+              <g stroke="#d97706" stroke-width="3.5" stroke-linecap="round">
+                <line x1="56" y1="18" x2="52" y2="50"/>
+                <line x1="72" y1="18" x2="68" y2="50"/>
+                <line x1="88" y1="18" x2="84" y2="50"/>
+                <line x1="104" y1="18" x2="100" y2="50"/>
+                <line x1="120" y1="18" x2="116" y2="50"/>
+              </g>
+            </svg>
+            <span class="demo-step" style="color:#b45309;">Exp 04 · Wire &amp; Solenoid</span>
+            <h4>Solenoid Coil Field</h4>
+            <p>Looping current-carrying wire turns circular wire fields into a uniform field inside — just like a bar magnet!</p>
+          </button>
+        </div>
+
+        <!-- Key Takeaways Strip (PDF p.12) -->
+        <div class="takeaways-strip">
+          <div class="takeaway-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 5v8a5 5 0 0 0 10 0V5" stroke="#ef4444" stroke-width="3.2"/></svg>
+            <h4>Dipoles</h4>
+            <p>Loops connect North (red) to South (blue) outside the magnet.</p>
+          </div>
+          <div class="takeaway-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h4>Interactions</h4>
+            <p>Likes repel with a central empty zone; opposites attract tightly.</p>
+          </div>
+          <div class="takeaway-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="36 12"/></svg>
+            <h4>Currents &amp; Solenoids</h4>
+            <p>Wires make circular fields; coiled solenoids create uniform fields inside.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Vocabulary Matching Game -->
+        <div class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h3 class="section-title" style="margin-bottom:3px;">Interactive Concept Check: Match Terms to Observations</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">Drag from a blue dot on a term to its matching definition — or click a term, then click its definition.</p>
+            </div>
+            <span id="matchBadge" style="font-size:0.8rem;font-weight:800;padding:5px 11px;border-radius:99px;background:#f1f5f9;color:#475569;">0 / 6 matched</span>
+          </div>
+
+          <div class="match-board" id="matchBoard">
+            <svg class="match-svg" id="matchSvg" aria-hidden="true"></svg>
+            <div class="match-col" id="termsCol"></div>
+            <div aria-hidden="true"></div>
+            <div class="match-col" id="defsCol"></div>
+          </div>
+
+          <div class="feedback-bar" id="matchFeedback" role="status" aria-live="polite"></div>
+
+          <div class="match-actions">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="checkMatchBtn">Check Matches</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="hintMatchBtn">Hint</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetMatchBtn">Reset</button>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="printables/worksheet.html" target="_blank" rel="noopener">Print Worksheet (2 Pages)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           STEP 3: EXIT TICKET
+           ================================================================ -->
+      <section class="lesson-panel" id="panel-exit-ticket" aria-labelledby="exitHeading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="exitHeading">Exit Ticket: 3-Question Mastery Check</h2>
+            <p class="panel-subtitle">Use evidence from the iron filings simulator to answer all 3 questions before leaving.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="printables/exit-ticket.html" target="_blank" rel="noopener">Print Exit Ticket</a>
+        </div>
+
+        <div class="q-grid">
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">1</span><span class="q-tag">Pole Interactions</span></div>
+            <p class="q-prompt">How do iron filings behave differently between <strong>like poles (N–N)</strong> compared to <strong>opposite poles (N–S)</strong>?</p>
+            <div class="opt-list">
+              <label class="opt-item"><input type="radio" name="et1" value="a"><span>N–N creates straight bridges across the center; N–S creates an empty gap.</span></label>
+              <label class="opt-item"><input type="radio" name="et1" value="b"><span>N–N bends field lines away leaving an empty null zone; N–S forms dense straight lines bridging the gap.</span></label>
+              <label class="opt-item"><input type="radio" name="et1" value="c"><span>Both patterns look completely identical.</span></label>
+            </div>
+            <div class="q-fb" id="fb-et1"></div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">2</span><span class="q-tag">Solenoid vs. Bar Magnet</span></div>
+            <p class="q-prompt">What did you observe about the magnetic field around a current-carrying <strong>solenoid</strong> (coil of wire)?</p>
+            <div class="opt-list">
+              <label class="opt-item"><input type="radio" name="et2" value="a"><span>The field is uniform and parallel inside the coil, and curved outside like a bar magnet.</span></label>
+              <label class="opt-item"><input type="radio" name="et2" value="b"><span>A solenoid only produces a magnetic field when the electric current is turned to 0%.</span></label>
+              <label class="opt-item"><input type="radio" name="et2" value="c"><span>Reversing the current has zero effect on the North and South ends of the coil.</span></label>
+            </div>
+            <div class="q-fb" id="fb-et2"></div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">3</span><span class="q-tag">Claim, Evidence &amp; Reasoning</span></div>
+            <p class="q-prompt">Explain how iron filings let us "see" both the <strong>shape</strong> and the <strong>strength</strong> of an invisible magnetic field. Mention at least one example from the bar magnet, wire, or solenoid.</p>
+            <textarea class="text-area" id="etCer" placeholder="Write 2–3 complete sentences (hint: talk about alignment, density near the poles or wire, and distance)..."></textarea>
+            <div class="q-fb" id="fb-et3"></div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head"><span class="q-num">★</span><span class="q-tag">Self-Assessment</span></div>
+            <p class="q-prompt" style="margin-bottom:8px;">How confident do you feel describing magnetic fields around bar magnets and solenoids?</p>
+            <div class="conf-row" id="confRow">
+              <button type="button" class="conf-btn" data-level="got-it">Got It! Ready to explain</button>
+              <button type="button" class="conf-btn" data-level="getting-there">Getting There</button>
+              <button type="button" class="conf-btn" data-level="need-help">Need More Practice</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" id="submitExitBtn">Submit Exit Ticket (+60 pts)</button>
+          <span style="font-size:0.84rem;color:var(--ink-muted);" id="exitHint">Complete all 3 steps to reach 200 pts!</span>
+        </div>
+
+        <div class="completion-banner" id="doneBanner">
+          <div>
+            <h3>Magnetic Fields Lab Complete!</h3>
+            <p id="doneSummary">Awesome work exploring dipoles, pole interactions, wires, and solenoids.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-secondary btn-sm" href="exports/magnetic-fields-packet.pdf" target="_blank" rel="noopener">Download Packet PDF</a>
+            <button type="button" class="btn btn-success btn-sm" id="backToSimBtn">Return to Simulator</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
- </div>
- <div class="card"><h3>Teacher-led discussion</h3>
-  <ul><li>Why do the filings form a pattern instead of staying randomly scattered?</li><li>How is the field around a solenoid similar to the field around a bar magnet?</li><li>What might happen to the magnetic field if the current direction is reversed?</li></ul>
-  <p class="small"><b>Teacher note:</b> The PDF source describes a single bar magnet, like-pole repulsion, opposite-pole attraction, and circular fields around a current-carrying wire (pages 2–12). This lesson uses those observations and extends the wire idea to a coil/solenoid.</p>
- </div>
-</section>
 
-<section id="worksheet" class="panel">
- <div class="card">
-  <span class="tag">MAIN LESSON • STUDENT WORKSHEET</span><h2>Magnetic Fields Investigation</h2>
-  <p><b>Name:</b> <input type="text" id="student-name" placeholder="Your name"></p>
-  <p><b>Directions:</b> Use the simulation and class demonstration to answer. Drawings may be made on paper and attached.</p>
-  <div class="question"><b>1. What do iron filings help us see?</b><textarea id="w1"></textarea></div>
-  <div class="question"><b>2. Describe the pattern around a single bar magnet. Where are the filings most crowded?</b><textarea id="w2"></textarea></div>
-  <div class="question"><b>3. The north pole of one magnet faces the north pole of another. Predict what happens and explain.</b><textarea id="w3"></textarea></div>
-  <div class="question"><b>4. What happens when a north pole faces a south pole?</b><textarea id="w4"></textarea></div>
-  <div class="question"><b>5. Describe the magnetic field pattern around a solenoid. How is it similar to the bar magnet pattern?</b><textarea id="w5"></textarea></div>
-  <div class="question"><b>6. What happens to the solenoid's north and south poles when the current direction is reversed?</b><textarea id="w6"></textarea></div>
-  <div class="question"><b>7. Evidence and reasoning: Use one observation from the simulation to support the idea that a current-carrying coil creates a magnetic field.</b><textarea id="w7"></textarea></div>
-  <div class="question"><b>8. Draw and label a bar magnet's field pattern or a solenoid's field pattern. Include N, S, and arrows showing the field direction outside the magnet.</b><p class="small">Draw on a separate sheet and attach it, or use the space below to describe your drawing.</p><textarea id="w8" placeholder="My drawing shows..."></textarea></div>
-  <div class="controls no-print"><button class="btn primary" onclick="saveReflection('worksheet')">Save worksheet answers</button><button class="btn" onclick="window.print()">Print worksheet</button><span id="ws-feedback" class="small"></span></div>
- </div>
-</section>
+  <!-- Printables Modal -->
+  <div class="modal-backdrop" id="printablesModal" role="dialog" aria-modal="true" aria-labelledby="printTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="printTitle">Printable Handouts &amp; Exported PDFs</h2>
+        <button type="button" class="modal-close" data-close="printablesModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">US Letter (8.5" × 11") sheets formatted for crisp classroom photocopying.</p>
+        <div class="print-list">
+          <div class="print-row">
+            <div><strong>1. Do Now — Predict Before You Sprinkle</strong><span>1 page · Setup diagram, predictions &amp; device check</span></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn btn-secondary btn-sm" href="printables/do-now.html" target="_blank" rel="noopener">HTML</a>
+              <a class="btn btn-primary btn-sm" href="exports/do-now.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+          <div class="print-row">
+            <div><strong>2. Lab Worksheet — Sketch &amp; Analyze Fields</strong><span>2 pages · Sketch boxes (bar, N–N, N–S, wire, solenoid) + matching</span></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn btn-secondary btn-sm" href="printables/worksheet.html" target="_blank" rel="noopener">HTML</a>
+              <a class="btn btn-primary btn-sm" href="exports/worksheet.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+          <div class="print-row">
+            <div><strong>3. Exit Ticket — 3-Question Mastery Check</strong><span>1 page · Pole comparison, solenoid check, CER &amp; confidence</span></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn btn-secondary btn-sm" href="printables/exit-ticket.html" target="_blank" rel="noopener">HTML</a>
+              <a class="btn btn-primary btn-sm" href="exports/exit-ticket.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+          <div class="print-row">
+            <div><strong>Teacher Answer Key &amp; Rubric</strong><span>1 page · Sample sketches, keys &amp; NGSS MS-PS2-3 / MS-PS2-5</span></div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn btn-secondary btn-sm" href="printables/answer-key.html" target="_blank" rel="noopener">HTML</a>
+              <a class="btn btn-primary btn-sm" href="exports/answer-key.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:0.78rem;color:var(--ink-muted);">All PDFs sized for US Letter</span>
+        <a class="btn btn-primary btn-sm" href="exports/magnetic-fields-packet.pdf" target="_blank" rel="noopener">Download 5-Page Packet PDF</a>
+      </div>
+    </div>
+  </div>
 
-<section id="exit" class="panel">
- <div class="card"><span class="tag">5 MINUTES</span><h2>Exit Ticket</h2>
-  <p>Answer independently to show what you learned.</p>
-  <div class="question"><b>1. Which statement best describes iron filings near a magnet?</b>
-   <label class="answer"><input type="radio" name="e1" value="a"> They create the magnetic field.</label><br>
-   <label class="answer"><input type="radio" name="e1" value="b"> They line up to show the shape of the magnetic field.</label><br>
-   <label class="answer"><input type="radio" name="e1" value="c"> They turn the magnet off.</label></div>
-  <div class="question"><b>2. What happens when like magnetic poles face each other?</b>
-   <label class="answer"><input type="radio" name="e2" value="a"> They repel.</label><br>
-   <label class="answer"><input type="radio" name="e2" value="b"> They attract.</label><br>
-   <label class="answer"><input type="radio" name="e2" value="c"> Nothing can happen.</label></div>
-  <div class="question"><b>3. What produces a magnetic field in a solenoid?</b>
-   <label class="answer"><input type="radio" name="e3" value="a"> A current flowing through its coil of wire.</label><br>
-   <label class="answer"><input type="radio" name="e3" value="b"> The color of the wire.</label><br>
-   <label class="answer"><input type="radio" name="e3" value="c"> Paper placed around the coil.</label></div>
-  <div class="question"><b>4. In one or two sentences, explain one similarity between a bar magnet and a solenoid.</b><textarea id="e4"></textarea></div>
-  <button class="btn primary" onclick="gradeExit()">Check my exit ticket</button>
-  <p id="exit-result" class="feedback" aria-live="polite"></p>
- </div>
- <div class="card"><h3>Teacher answer guide</h3><p>1: B. 2: A. 3: A. 4: Both have north and south poles and similar field patterns; a solenoid's poles depend on current direction.</p></div>
-</section>
-<footer>Magnetic Fields Lab • Grade 6 • Interactive classroom learning model</footer>
-</main>
-<script>
-const tabs=[...document.querySelectorAll('nav button')];
-tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
-function saveReflection(which){const el=document.getElementById(which==='do-now'?'dn-feedback':'ws-feedback');el.textContent=' Your responses are on this page. Use Print to keep a paper copy.';}
-const warm=document.getElementById('warmup').getContext('2d');
-function drawWarm(){const c=warm.canvas,w=c.width,h=c.height;warm.clearRect(0,0,w,h);drawDipole(warm,w/2,h/2,180,75,1,1,true);}
-function drawDipole(ctx,cx,cy,half,scale,sign,filings,mini=false){
- ctx.save();ctx.translate(cx,cy);
- // field-line curves, stylized dipole loops
- ctx.strokeStyle='#8aa0c3';ctx.lineWidth=1.7;
- for(let k=0;k<7;k++){let y0=(k-3)*13;ctx.beginPath();ctx.moveTo(-half,y0);ctx.bezierCurveTo(-half-55,y0-85,-half+35,-125-k*4,0,-125-k*4);ctx.bezierCurveTo(half-35,-125-k*4,half+55,y0-85,half,y0);ctx.stroke();}
- // magnet body
- ctx.fillStyle=sign===1?'#dc4545':'#2563eb';ctx.fillRect(-half,-17,half,34);
- ctx.fillStyle=sign===1?'#2563eb':'#dc4545';ctx.fillRect(0,-17,half,34);
- ctx.fillStyle='white';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText(sign===1?'N':'S',-half/2,6);ctx.fillText(sign===1?'S':'N',half/2,6);
- ctx.restore();
-}
-drawWarm();
-const canvas=document.getElementById('lab'),ctx=canvas.getContext('2d');
-let filings=[],strength=3,source='bar',polarity=1;
-function field(x,y){
- // Dipole-like field: a useful classroom approximation for both a bar magnet and a solenoid.
- let cx=canvas.width/2,cy=canvas.height/2,dx=(x-cx)/105,dy=(y-cy)/105;
- let r2=dx*dx+dy*dy+0.22, r=Math.sqrt(r2);
- let bx=3*dx*dy/Math.pow(r,5), by=(3*dy*dy-r2)/Math.pow(r,5);
- // Inside the solenoid, show a strong, mostly uniform axial field.
- if(source==='solenoid' && Math.abs(x-cx)<145 && Math.abs(y-cy)<37){bx=0;by=-0.9;}
- return {x:bx*polarity,y:by*polarity};
-}
-function render(){
- const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
- // faint guide grid
- ctx.strokeStyle='#edf1f7';ctx.lineWidth=1;for(let x=30;x<w;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=30;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
- // field lines as a conceptual overlay
- ctx.strokeStyle='#c3d0e2';ctx.lineWidth=1.5;
- for(let i=-5;i<=5;i++){ctx.beginPath();ctx.ellipse(w/2,h/2,190,75+i*4,0,0,Math.PI*2);ctx.stroke();}
- if(source==='bar'){
-  ctx.fillStyle=polarity===1?'#dc4545':'#2563eb';ctx.fillRect(w/2-125,h/2-25,125,50);
-  ctx.fillStyle=polarity===1?'#2563eb':'#dc4545';ctx.fillRect(w/2,h/2-25,125,50);
-  ctx.fillStyle='#fff';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText(polarity===1?'N':'S',w/2-62,h/2+8);ctx.fillText(polarity===1?'S':'N',w/2+62,h/2+8);
- }else{
-  // solenoid: coil loops and core
-  ctx.fillStyle='#d7e0ec';ctx.fillRect(w/2-145,h/2-15,290,30);
-  ctx.strokeStyle='#b36a2e';ctx.lineWidth=5;
-  for(let x=w/2-135;x<=w/2+135;x+=18){ctx.beginPath();ctx.ellipse(x,h/2,10,43,0,0,Math.PI*2);ctx.stroke();}
-  ctx.fillStyle='#fff';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText(polarity===1?'N':'S',w/2-165,h/2+7);ctx.fillText(polarity===1?'S':'N',w/2+165,h/2+7);
-  ctx.fillStyle='#263449';ctx.font='14px system-ui';ctx.fillText('CURRENT-CARRYING COIL',w/2,h/2+78);
- }
- // filings align with local field direction, with small variation
- filings.forEach(p=>{let f=field(p.x,p.y),a=Math.atan2(f.y,f.x)+(p.jitter-.5)*.22,len=(2.5+strength*.9)*p.size;
-  ctx.strokeStyle='#525b68';ctx.lineWidth=1.35;ctx.beginPath();ctx.moveTo(p.x-Math.cos(a)*len,p.y-Math.sin(a)*len);ctx.lineTo(p.x+Math.cos(a)*len,p.y+Math.sin(a)*len);ctx.stroke();});
-}
-function sprinkle(n=550){for(let i=0;i<n;i++){filings.push({x:25+Math.random()*(canvas.width-50),y:25+Math.random()*(canvas.height-50),jitter:Math.random(),size:.65+Math.random()*.65});}render();}
-document.getElementById('sprinkle').onclick=()=>sprinkle(550);
-document.getElementById('clear').onclick=()=>{filings=[];render();};
-document.getElementById('flip').onclick=()=>{polarity*=-1;render();document.getElementById('explain').innerHTML='<b>Compare:</b> Reversing current reverses the solenoid poles. For the bar magnet control, this represents flipping the magnet orientation. The overall field shape remains similar, but the north and south ends switch.';};
-document.getElementById('object').onchange=e=>{source=e.target.value;filings=[];render();document.getElementById('explain').innerHTML=source==='bar'?'<b>Observe:</b> The bar magnet has two poles. Outside it, the model field points from north toward south.':'<b>Observe:</b> A current-carrying solenoid acts like a bar magnet, with a north end and a south end. Inside the coil, the field is shown as mostly straight and parallel.';};
-document.getElementById('strength').oninput=e=>{strength=+e.target.value;document.getElementById('strength-value').textContent=strength;render();};
-canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;for(let i=0;i<65;i++)filings.push({x:x+(Math.random()-.5)*55,y:y+(Math.random()-.5)*55,jitter:Math.random(),size:.7+Math.random()*.6});render();});
-function gradeExit(){let score=0;['b','a','a'].forEach((v,i)=>{if(document.querySelector('input[name="e'+(i+1)+'"]:checked')?.value===v)score++;});let msg=`You got ${score} out of 3 multiple-choice questions correct. `;msg+=document.getElementById('e4').value.trim()?'Your written explanation has been recorded on this page.':'Remember to complete question 4.';document.getElementById('exit-result').textContent=msg;}
-render();
-</script>
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="helpTitle">How to Use This Lab</h2>
+        <button type="button" class="modal-close" data-close="helpModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px;">
+          <li><strong>Explore all 5 modes:</strong> Switch between Single Bar Magnet, Like Poles (Repel), Opposite Poles (Attract), Straight Wire, and <strong>Solenoid (Coil)</strong>.</li>
+          <li><strong>Sprinkle &amp; Tap:</strong> Press <em>Sprinkle Filings</em> to drop particles gradually like a real glass shaker, then <em>Tap Paper</em> to snap them smoothly along field lines.</li>
+          <li><strong>Drag the Compass:</strong> Click or drag anywhere on the paper to move the miniature compass and read the live magnetic field strength (<code>|B|</code> in mT).</li>
+          <li><strong>Test Electromagnets:</strong> In <em>Straight Wire</em> and <em>Solenoid</em> modes, adjust <strong>Electric Current</strong>, <strong>Coil Turns</strong>, and <strong>Flip Polarity / Current</strong> to observe Right-Hand Rule flips live!</li>
+        </ul>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="resetAllBtn">Reset Progress</button>
+        <button type="button" class="btn btn-primary btn-sm" data-close="helpModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="simulator.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

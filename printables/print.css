@@ -1,0 +1,584 @@
+/* ==========================================================================
+   ScienceLab Explorer — Shared US Letter Printable Handout Styles
+   Designed for crisp browser printing & black-and-white classroom photocopying
+   ========================================================================== */
+
+@page {
+  size: letter portrait;
+  margin: 0.34in 0.42in;
+}
+
+:root {
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --ink-muted: #64748b;
+  --line: #94a3b8;
+  --line-dark: #1e293b;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --warm: #b45309;
+  --warm-soft: #fffbeb;
+  --green: #166534;
+  --green-soft: #f0fdf4;
+  --paper: #ffffff;
+  --desk: #e5ecf4;
+  --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--desk);
+  -webkit-font-smoothing: antialiased;
+  font-size: 9.5pt;
+  line-height: 1.38;
+}
+
+/* On-screen preview toolbar (hidden when printing) */
+.screen-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #0f2544;
+  color: #f8fafc;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.screen-toolbar-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.screen-toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tb-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tb-btn-primary {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.tb-btn-primary:hover {
+  background: #2563eb;
+}
+
+/* Sheet container representing exact US Letter printable area */
+.sheet {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 18px auto;
+  background: var(--paper);
+  padding: 0.42in 0.46in;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet:last-of-type {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Header Block */
+.sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2.5px solid var(--ink);
+  margin-bottom: 10px;
+}
+
+.sheet-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-brand-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1.5px solid var(--ink);
+  background: var(--warm-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sheet-eyebrow {
+  font-size: 7.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.sheet-title {
+  margin: 1px 0 0;
+  font-size: 16pt;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.sheet-sub {
+  margin: 2px 0 0;
+  font-size: 8.4pt;
+  color: var(--ink-soft);
+}
+
+.sheet-tag {
+  font-size: 7.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  padding: 4px 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.sheet-tag.is-key {
+  background: var(--warm-soft);
+  color: var(--warm);
+  border-color: var(--warm);
+}
+
+/* Student Name / Date / Period row */
+.student-meta {
+  display: grid;
+  grid-template-columns: 2.1fr 1.1fr 0.75fr;
+  gap: 14px;
+  margin-bottom: 11px;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+
+.meta-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.meta-line {
+  flex: 1;
+  border-bottom: 1.2px solid var(--ink);
+  min-height: 15px;
+}
+
+/* Directions strip */
+.directions-box {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 8.5pt;
+  margin-bottom: 11px;
+}
+
+/* Section headings */
+.part-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1.4px solid var(--line-dark);
+}
+
+.part-heading h2 {
+  margin: 0;
+  font-size: 10.2pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.part-pts {
+  font-size: 7.4pt;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Writing lines */
+.write-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 4px;
+}
+
+.write-line {
+  border-bottom: 1px solid var(--line);
+  height: 22px;
+}
+
+.write-line.tall {
+  height: 25px;
+}
+
+/* Multiple choice choices */
+.mc-options {
+  display: grid;
+  gap: 5px;
+  margin: 6px 0 2px 4px;
+}
+
+.mc-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 8.9pt;
+}
+
+.mc-circle {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.3px solid var(--ink);
+  display: inline-grid;
+  place-items: center;
+  font-size: 7.3pt;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Checkboxes */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 10px;
+  margin-top: 5px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+
+.check-box {
+  width: 12px;
+  height: 12px;
+  border: 1.4px solid var(--ink);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Notice & Wonder 2-column box */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.box-panel {
+  border: 1.2px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.box-panel-title {
+  font-size: 8.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 4px;
+  color: var(--accent);
+}
+
+/* Diagram Box */
+.diagram-frame {
+  border: 1.2px solid var(--line-dark);
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: #ffffff;
+  margin-bottom: 8px;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border: 1px dashed var(--line-dark);
+  border-radius: 6px;
+  font-size: 8.3pt;
+  margin-bottom: 8px;
+}
+
+.word-bank strong {
+  text-transform: uppercase;
+  font-size: 7.4pt;
+  letter-spacing: 0.06em;
+  margin-right: 4px;
+}
+
+.wb-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 700;
+}
+
+/* Paper Matching Table */
+.paper-match {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  margin-top: 2px;
+}
+
+.paper-match th {
+  font-size: 7.2pt;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  text-align: left;
+  padding: 0 6px 2px;
+}
+
+.pm-term,
+.pm-def {
+  border: 1.2px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 8.4pt;
+  background: #fff;
+  vertical-align: middle;
+}
+
+.pm-term {
+  font-weight: 700;
+  width: 34%;
+}
+
+.pm-gap {
+  width: 16%;
+  position: relative;
+  text-align: center;
+}
+
+.pm-dot-left,
+.pm-dot-right {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.6px solid var(--ink);
+  background: #fff;
+}
+
+.pm-def {
+  width: 50%;
+}
+
+/* Data Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 5px;
+  font-size: 8.4pt;
+}
+
+.data-table th,
+.data-table td {
+  border: 1.2px solid var(--line-dark);
+  padding: 7px 8px;
+  vertical-align: middle;
+}
+
+.data-table th {
+  background: #f1f5f9;
+  font-size: 7.7pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+.data-table td {
+  height: 36px;
+}
+
+/* Question block */
+.q-block {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.q-title {
+  font-size: 9.2pt;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.q-num {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 8pt;
+  font-weight: 800;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Confidence Scale */
+.confidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.conf-card {
+  border: 1.2px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 8.2pt;
+  font-weight: 600;
+}
+
+/* Footer */
+.sheet-footer {
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.4pt;
+  color: var(--ink-muted);
+}
+
+/* Print Overrides */
+@media print {
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  .screen-toolbar {
+    display: none !important;
+  }
+
+  .sheet {
+    width: auto;
+    min-height: 0;
+    height: 10.2in;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sheet-header {
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .student-meta {
+    margin-bottom: 8px;
+  }
+
+  .directions-box {
+    padding: 5px 9px;
+    margin-bottom: 8px;
+  }
+
+  .part-heading {
+    margin: 7px 0 4px;
+  }
+
+  .q-block {
+    padding: 7px 10px;
+    margin-bottom: 7px;
+  }
+
+  .write-line {
+    height: 19px;
+  }
+
+  .write-line.tall {
+    height: 21px;
+  }
+
+  .mc-options {
+    gap: 4px;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
